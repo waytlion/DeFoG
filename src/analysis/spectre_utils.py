@@ -1156,7 +1156,7 @@ class SpectreSamplingMetrics(nn.Module):
         ratios = compute_ratios(
             gen_metrics=to_log,
             ref_metrics=ref_metrics["test"] if test else ref_metrics["val"],
-            metrics_keys=["degree", "clustering", "orbit", "spectre", "wavelet"],
+            metrics_keys=[k for k in ["degree", "clustering", "orbit", "spectre", "wavelet"] if k in to_log],
         )
         to_log.update(ratios)
 
@@ -1317,7 +1317,8 @@ class CographJoinSamplingMetrics(SpectreSamplingMetrics):
         super().__init__(
             datamodule=datamodule,
             compute_emd=False,
-            metrics_list=["degree", "clustering", "orbit", "spectre", "wavelet", "cograph_join"],
+            # dense: only validity + dejoin (parts) MMDs; global MMDs are dominated by join edges
+            metrics_list=["cograph_join"],
         )
         # de-joined references = sparse (union) graphs built from the same (A, B) pairs
         root = pathlib.Path(__file__).parents[4] / "data" / datamodule.cfg.dataset.name.replace("_dense", "_sparse")
