@@ -16,6 +16,7 @@ from pytorch_lightning.utilities.warnings import PossibleUserWarning
 from src import utils
 from metrics.abstract_metrics import TrainAbstractMetricsDiscrete
 from graph_discrete_flow_model import GraphDiscreteFlowModel
+from timing_callback import TimingCallback
 from models.extra_features import DummyExtraFeatures, ExtraFeatures
 
 
@@ -113,7 +114,7 @@ def main(cfg: DictConfig):
             domain_features=domain_features,
         )
 
-    elif dataset_config["name"] == "collab_pure":
+    elif dataset_config["name"].endswith("_pure"):
         from analysis.visualization import NonMolecularVisualization
         from datasets.cograph_dataset import (
             CographDataModule,
@@ -273,7 +274,7 @@ def main(cfg: DictConfig):
     utils.create_folders(cfg)
     model = GraphDiscreteFlowModel(cfg=cfg, **model_kwargs)
 
-    callbacks = []
+    callbacks = [TimingCallback()]
     if cfg.train.save_model:
         checkpoint_callback = ModelCheckpoint(
             dirpath=f"checkpoints/{cfg.general.name}",
