@@ -157,3 +157,4 @@ src/analysis/orca/tmp*
 src/timer.dat
 checkpoints
 wandb/
+outputs_v1/
