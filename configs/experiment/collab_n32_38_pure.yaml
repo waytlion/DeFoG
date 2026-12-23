@@ -7,17 +7,17 @@ general:
     wandb: 'offline'
     resume: null
     test_only: null
-    check_val_every_n_epochs: 50
+    check_val_every_n_epochs: 742
     sample_every_val: 1
-    samples_to_generate: 40
+    samples_to_generate: 128
     samples_to_save: 9
-    chains_to_save: 1
-    final_model_samples_to_generate: 1000
+    chains_to_save: 0
+    final_model_samples_to_generate: 128
     final_model_samples_to_save: 30
     final_model_chains_to_save: 0
     sample_steps: 500
 train:
-    n_epochs: 500
+    n_epochs: 3710
     batch_size: 32
     save_model: True
     time_distortion: 'polydec'
